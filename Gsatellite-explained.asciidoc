@@ -3,6 +3,14 @@ Frank Scheiner <frank.scheiner@web.de>
 v0.2.0, September 2012:
 Added to gsatellite GitHub repo as wiki page.
 
+== Table of contents ==
+
+<<introduction_and_use_case,Introduction and use case>>
+<<gsatellite_components,Gsatellite components>>
+<<communication,Communication>>
+<<deployment_strategies,Deployment strategies>>
+
+.[[introduction_and_use_case]]
 == Introduction and use case ==
 
 _Gsatellite_ - or short _gsat_ - is a rather complete set of tools that in
@@ -20,6 +28,7 @@ care of the remaining work, which includes:
 
 A user can then return at any time and check the status of its jobs.
 
+.[[gsatellite_components]]
 == Gsatellite components ==
 
 === Short overview ===
@@ -95,6 +104,7 @@ gsatlc can communicate with sputnik for job manipulation like qhold.
 .job states
 image::https://github.com/fr4nk5ch31n3r/gsatellite/raw/master/src/pix/png/gsatellite_job_states.png[]
 
+.[[communication]]
 == Communication ==
 
 === General information ===
@@ -190,6 +200,7 @@ Communication between [...] is optional and only used if gsatlc and sputnik are
 running on different hosts (very unlikely, as gsatlc actually launches the
 sputniks).
 
+.[[deployment_strategies]]
 == Deployment strategies ==
 
 === Distributed ===
