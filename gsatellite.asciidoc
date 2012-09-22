@@ -30,7 +30,7 @@ A user can then return at any time and check the status of its jobs.
 
 [[components]]
 .components
-image::gsatellite_components.png[]
+image::https://raw.github.com/fr4nk5ch31n3r/gsatellite/master/src/pix/png/gsatellite_components.png[gsatellite components]
 
 gsatctl::
         gsatellite controller (user interface to gsatellite), provides:
