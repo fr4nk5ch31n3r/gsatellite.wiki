@@ -224,12 +224,12 @@ multi-step transfer from an internal GridFTP server to an external GridFTP
 server could happen. In a first step data is transferred to a door node and in a
 second step, data is transferred from the door node to the external GridFTP
 server.
-
-[[gsatellite_centralized_deployment]]
-.gsatellite centralized deployment
-image::https://github.com/fr4nk5ch31n3r/gsatellite/raw/master/src/pix/png/gsatellite_centralized_deployment.png[]
-
+_________________________
 *Due to the authentication of GridFTP servers based on GSI proxy
 certificates, GSISSH access is recommended, as it avoids the storage of private
 keys on the dedicated hosts, as proxy certificates are automatically replicated
 to the host a user logs in.
+
+[[gsatellite_centralized_deployment]]
+.gsatellite centralized deployment
+image::https://github.com/fr4nk5ch31n3r/gsatellite/raw/master/src/pix/png/gsatellite_centralized_deployment.png[]
