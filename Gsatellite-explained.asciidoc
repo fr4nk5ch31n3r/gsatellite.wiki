@@ -6,8 +6,11 @@ Added to gsatellite GitHub repo as wiki page.
 == Table of contents ==
 
 <<introduction_and_use_case,Introduction and use case>>
+
 <<gsatellite_components,Gsatellite components>>
+
 <<communication,Communication>>
+
 <<deployment_strategies,Deployment strategies>>
 
 .[[introduction_and_use_case]]
