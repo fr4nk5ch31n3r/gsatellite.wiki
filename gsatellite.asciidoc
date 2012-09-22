@@ -3,7 +3,7 @@ Frank Scheiner <frank.scheiner@web.de>
 v0.1.2, July 2012:
 Added deployment strategies.
 
-== Introduction ==
+== Introduction and use case ==
 
 _Gsatellite_ - or short _gsat_ - is a rather complete set of tools that in
 combination comprise a small job scheduler for personal use. In combination with
@@ -19,10 +19,6 @@ care of the remaining work, which includes:
 * and possibly rerunning a job that failed
 
 A user can then return at any time and check the status of its jobs.
-
-== Use case ==
-
-...
 
 == Gsatellite components ==
 
