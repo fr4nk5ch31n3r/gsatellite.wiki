@@ -1,1 +1,1 @@
-[Gsaetllite explained](https://github.com/fr4nk5ch31n3r/gsatellite/wiki/gsatellite)
+[Gsaetllite explained](https://github.com/fr4nk5ch31n3r/gsatellite/wiki/Gsatellite-explained)
