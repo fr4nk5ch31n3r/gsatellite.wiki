@@ -97,7 +97,7 @@ gsatlc can communicate with sputnik for job manipulation like qhold.
 
 [[job_states]]
 .job states
-image::gsatellite_job_states.png[]
+image::https://github.com/fr4nk5ch31n3r/gsatellite/raw/master/src/pix/png/gsatellite_job_states.png[]
 
 == Communication ==
 
@@ -122,7 +122,7 @@ e.g. lines as messages this saves a lot of file locking during communication.
 
 [[sendMsg]]
 .send message
-image::gsatellite_sendMsg.png[]
+image::https://github.com/fr4nk5ch31n3r/gsatellite/raw/master/src/pix/png/gsatellite_sendMsg.png[]
 
 Send and receive operations currently require writing to and/or reading from the
 (shared) file system as depicted in <<sendMsg>> and <<receiveMsg>>.[[checking_for_new_messages]]
@@ -136,7 +136,7 @@ not expensive.
 
 [[receiveMsg]]
 .receive message
-image::gsatellite_receiveMsg.png[]
+image::https://github.com/fr4nk5ch31n3r/gsatellite/raw/master/src/pix/png/gsatellite_receiveMsg.png[]
 
 Of course gsatellite also works on non-shared file systems, but using a shared
 file system allows for internode communication. On systems that use round robin
@@ -200,7 +200,7 @@ sputniks).
 
 [[gsatellite_distributed_deployment]]
 .gsatellite distributed deployment
-image::gsatellite_distributed_deployment.png[]
+image::https://github.com/fr4nk5ch31n3r/gsatellite/raw/master/src/pix/png/gsatellite_distributed_deployment.png[]
 
 In a distributed deployment gsatellite would be installed on the frontend nodes
 of the supercomputers of each site (e.g. frontends of PRACE machines). This
@@ -231,4 +231,4 @@ server.
 
 [[gsatellite_centralized_deployment]]
 .gsatellite centralized deployment
-image::gsatellite_centralized_deployment.png[]
+image::https://github.com/fr4nk5ch31n3r/gsatellite/raw/master/src/pix/png/gsatellite_centralized_deployment.png[]
