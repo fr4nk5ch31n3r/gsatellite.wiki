@@ -211,11 +211,7 @@ service.
 
 A centralized deployment could use a dedicated host or cluster (for fault
 tolerance) to provide gsatellite to users. This could be (a) specifc host(s) per
-site or per project (e.g. PRACE). These/this host(s) need to allow access
-footnote:[Due to the authentication of GridFTP servers based on GSI proxy
-certificates, GSISSH access is recommended, as it avoids the storage of private
-keys on the dedicated hosts, as proxy certificates are automatically replicated
-to the host a user logs in.]
+site or per project (e.g. PRACE). These/this host(s) need to allow access*
 for all users allowed to use the service and should be able to connect to all
 hosts allowed for GridFTP data transfers. This just requires socket connections
 to the control ports of GridFTP servers. Hence outbound connections of this host
@@ -232,3 +228,8 @@ server.
 [[gsatellite_centralized_deployment]]
 .gsatellite centralized deployment
 image::https://github.com/fr4nk5ch31n3r/gsatellite/raw/master/src/pix/png/gsatellite_centralized_deployment.png[]
+
+*Due to the authentication of GridFTP servers based on GSI proxy
+certificates, GSISSH access is recommended, as it avoids the storage of private
+keys on the dedicated hosts, as proxy certificates are automatically replicated
+to the host a user logs in.
