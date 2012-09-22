@@ -1,7 +1,7 @@
-= gsatellite =
+= Gsatellite explained =
 Frank Scheiner <frank.scheiner@web.de>
-v0.1.2, July 2012:
-Added deployment strategies.
+v0.2.0, September 2012:
+Added to gsatellite GitHub repo as wiki page.
 
 == Introduction and use case ==
 
