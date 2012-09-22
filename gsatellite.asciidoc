@@ -1,0 +1,234 @@
+= gsatellite =
+Frank Scheiner <frank.scheiner@web.de>
+v0.1.2, July 2012:
+Added deployment strategies.
+
+== Introduction ==
+
+_Gsatellite_ - or short _gsat_ - is a rather complete set of tools that in
+combination comprise a small job scheduler for personal use. In combination with
+_gtransfer_, gsat allows to submit and schedule possibly long running data
+transfer jobs and let them run and be monitored by a process under full control
+of but without the need of interference by a user. This way a user can log in to
+one or multiple (frontend) machines, submit his jobs, leave and let gsat take
+care of the remaining work, which includes:
+
+* scheduling a job (with a plugin and hence interchangeable scheduler)
+* running a job
+* monitoring a job
+* and possibly rerunning a job that failed
+
+A user can then return at any time and check the status of its jobs.
+
+== Use case ==
+
+...
+
+== Gsatellite components ==
+
+=== Short overview ===
+
+[[components]]
+.components
+image::gsatellite_components.png[]
+
+gsatctl::
+        gsatellite controller (user interface to gsatellite), provides:
+        * gqstat - list information about jobs
+        * gqsub - submit a job
+        * gqdel - remove a not running job from gsatellite
+        * gqhold - put a hold on a job
+        * gqrls - remove a hold from a job
+
+gsatlc::
+        gsatellite launch control (resource manager and scheduler)
+
+sigfwd::
+        signal forwarder (responsible for internode signal delivering)
+
+sputnik::
+        gsatellite job runner
+
+=== Details ===
+
+*gsatctl* +
+This is the user interface to gsatellite. It provides common functionalities
+like job submission and manipulation and showing status information for jobs.
+Gsatctl is a multi-call script providing shortcuts to the main functions (like
+qsub, qstat, etc.) through links to itself. The naming of the shortcuts follows
+the naming of common OpenPBS tools, so users familiar with OpenPBS should be
+able to use gsatellite without much hassle.
+
+*gsatlc* +
+Gsatlc can be seen as resource manager and scheduler. The schedulers are
+provided as libraries and currently there are two schedulers available, a FIFO
+scheduler (running only one job at a time) and a nobatch scheduler that directly
+runs submitted jobs.
+Jobs can enter different states depending on user actions or exit value. <<job_states>>
+gives an overview of the different states and triggering actions.
+After startup gsatlc runs in the background without binding to a terminal. Hence
+it survives a user logging off by intention or unintentionally. gsatlc does not
+run constantly, but pauses itself (with SIGSTOP!) if there are no messages (e.g.
+a qsub or a message from a sputnik signalling job termination) to process.
+Therefore it must be waken up if it should process a message. Signal delivering
+is either done locally or via a signal forwarder.
+
+*sigfwd* +
+The signal forwarder runs in the background without binding to a terminal - as
+gsatlc - but in a stop and go manner, meaning if there are no messages to
+process it sleeps for a short time frame (about 500ms) and then again checks for
+new messages. Checking for new messages is not expensive, if now new messages
+arrived since the last check (see <<checking_for_new_messages,the next chapter>> for a short
+explanation).
+Currently its sole purpose is to forward signals sent from remote
+processes to local processes. This way, a remotely running gsatctl can
+communicate with a locally running gsatlc, by sending a message and afterwards
+waking gsatlc with a SIGCONT delivered by the local signal forwarder.
+
+*sputnik* +
+Sputnik - the actual satellite - runs the jobs. A satellite is launched by
+gsatlc for every job that can run (depending on the currently used scheduler).
+During operation a satellite pauses itself - like gsatlc - if there are no
+messages to process. To actually run a job sputnik forks a child (job child)
+that starts the job in the background and waits for its termination. This way
+gsatlc can communicate with sputnik for job manipulation like qhold.
+
+//alternative impl. with interruptable wait (see <http://www.gnu.org/software/bash/manual/html_node/Signals.html> for details).
+
+[[job_states]]
+.job states
+image::gsatellite_job_states.png[]
+
+== Communication ==
+
+=== General information ===
+
+All gsatellite processes communicate with each other via messages and signals.
+Gsatellite uses library functions for this interprocess communication. Hence
+also different implementations can be used later (e.g. provided by compiled
+programs).
+The current implemention of this library (file.bashlib) is done in bash and
+uses files on a (shared) file system for communication. Currently this is tested
+on NFSv3.
+This is neither high performance nor very quick, but does not require anything
+that is not available by default on a supercomputer (frontend). In addition its
+security is as good as the security of the file system that is used (e.g. by
+default gsatellite processes only communicate via a directory with 0700
+permissions in the home directory of a user).
+
+Each gsatellite process has at least one message box (a directory) and each
+message is simply a file. In contrast to having files as message boxes and
+e.g. lines as messages this saves a lot of file locking during communication.
+
+[[sendMsg]]
+.send message
+image::gsatellite_sendMsg.png[]
+
+Send and receive operations currently require writing to and/or reading from the
+(shared) file system as depicted in <<sendMsg>> and <<receiveMsg>>.[[checking_for_new_messages]]
+Checking for a new message also requires a read everytime the message box's
+_mtime_ or _ctime_ changes. If both are unchanged the read is cached and hence
+not expensive.
+
+//  <http://www.spinics.net/lists/linux-nfs/msg13055.html>
+//  The touch actions in both images are possibly not needed. Communication
+//+ worked on 2012-07-19 without problems.
+
+[[receiveMsg]]
+.receive message
+image::gsatellite_receiveMsg.png[]
+
+Of course gsatellite also works on non-shared file systems, but using a shared
+file system allows for internode communication. On systems that use round robin
+DNS for multiple frontends (e.g. Cray systems) this enables a user to
+transparently use gsatellite from whatever frontend he is currently logged in,
+even if the frontend changes later.
+
+=== Details for specific actions ===
+
+.gqsub, gqdel, gqrls
+[options="header"]
+|================================================
+|local|direction|remote/local
+|send (gsatctl to gsatlc)|=>|  
+|[||
+|send (gsatctl to sigfwd)|=>|receive (sigfwd)
+|receive (gsatctl)|<=|send (sigfwd to gsatctl)
+|]||                                
+|||receive (gsatlc)
+|receive (gsatctl)|<=|send (gsatlc to gsatctl)
+|================================================
+Communication between [...] is optional and only used if gsatlc and gsatctl are
+running on different hosts (distributed setup).
+
+.qhold
+[options="header"]
+|================================================
+|local|direction|remote/local|direction|remote/local
+|send (gsatctk to gsatlc)|=>|||
+|[||||
+|send (gsatctl to sigfwd)|=>|receive (sigfwd)||
+|receive (gsatctl)|<=|send (sigfwd to gsatctl)||
+|]||||
+|||receive (gsatlc)||
+|||send (gsatlc to sputnik)|=>|receive (sputnik)
+|||receive (gsatlc)|<=|send (sputnik to gsatlc)
+|receive (gsatctl)|<=|send (gsatlc to gsatctl)||
+|================================================
+Communication between [...] is optional and only used if gsatlc and gsatctl are
+running on different hosts (distributed setup).
+
+.job terminated
+[options="header"]
+|================================================
+|local|direction|remote/local
+|send (sputnik.runJob to sputnik)|=>|receive (sputnik)
+|send (sputnik to gsatlc)|=>|
+|[||
+|send (sputnik to sigfwd)|=>|receive (sigfwd)
+|receive (sputnik)|<=|send (sigfwd to sputnik)
+|]||
+|||receive (gsatlc)
+|================================================
+Communication between [...] is optional and only used if gsatlc and sputnik are
+running on different hosts (very unlikely, as gsatlc actually launches the
+sputniks).
+
+== Deployment strategies ==
+
+=== Distributed ===
+
+[[gsatellite_distributed_deployment]]
+.gsatellite distributed deployment
+image::gsatellite_distributed_deployment.png[]
+
+In a distributed deployment gsatellite would be installed on the frontend nodes
+of the supercomputers of each site (e.g. frontends of PRACE machines). This
+makes sure that also users outside of specific projects can benefit from this
+service.
+
+=== Centralized ===
+
+A centralized deployment could use a dedicated host or cluster (for fault
+tolerance) to provide gsatellite to users. This could be (a) specifc host(s) per
+site or per project (e.g. PRACE). These/this host(s) need to allow access
+footnote:[Due to the authentication of GridFTP servers based on GSI proxy
+certificates, GSISSH access is recommended, as it avoids the storage of private
+keys on the dedicated hosts, as proxy certificates are automatically replicated
+to the host a user logs in.]
+for all users allowed to use the service and should be able to connect to all
+hosts allowed for GridFTP data transfers. This just requires socket connections
+to the control ports of GridFTP servers. Hence outbound connections of this host
+can be effectively limited to several destination ports.
+In the PRACE project the door nodes are predestined for such a centralized
+deployment and they also have a shared filesystem available. But of course using
+a dedicated host or cluster is less intrusive and can be more effectively
+secured. <<gsatellite_centralized_deployment>> shows a possible setup and how a
+multi-step transfer from an internal GridFTP server to an external GridFTP
+server could happen. In a first step data is transferred to a door node and in a
+second step, data is transferred from the door node to the external GridFTP
+server.
+
+[[gsatellite_centralized_deployment]]
+.gsatellite centralized deployment
+image::gsatellite_centralized_deployment.png[]
