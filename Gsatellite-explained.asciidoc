@@ -66,7 +66,7 @@ After startup gsatlc runs in the background without binding to a terminal. Hence
 it survives a user logging off by intention or unintentionally. gsatlc does not
 run constantly, but pauses itself (with SIGSTOP!) if there are no messages (e.g.
 a qsub or a message from a sputnik signalling job termination) to process.
-Therefore it must be waken up if it should process a message. Signal delivering
+Therefore it must be woken up if it should process a message. Signal delivering
 is either done locally or via a signal forwarder.
 
 *sigfwd* +
