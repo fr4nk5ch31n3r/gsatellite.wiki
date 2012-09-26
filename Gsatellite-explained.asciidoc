@@ -1,7 +1,6 @@
 = Gsatellite explained =
 Frank Scheiner <frank.scheiner@web.de>
-v0.2.0, September 2012:
-Added to gsatellite GitHub repo as wiki page.
+v0.2.0, September 2012: Added to gsatellite GitHub repo as wiki page.
 
 == Table of contents ==
 
