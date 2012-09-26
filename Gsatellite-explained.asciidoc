@@ -18,7 +18,7 @@ Added to gsatellite GitHub repo as wiki page.
 
 _Gsatellite_ - or short _gsat_ - is a rather complete set of tools that in
 combination comprise a small job scheduler for personal use. In combination with
-_gtransfer_, gsat allows to submit and schedule possibly long running data
+https://github.com/fr4nk5ch31n3r/gtransfer[_gtransfer_], gsat allows to submit and schedule possibly long running data
 transfer jobs and let them run and be monitored by a process under full control
 of but without the need of interference by a user. This way a user can log in to
 one or multiple (frontend) machines, submit his jobs, leave and let gsat take
@@ -85,7 +85,7 @@ is either done locally or via a signal forwarder.
 The signal forwarder runs in the background without binding to a terminal - as
 gsatlc - but in a stop and go manner, meaning if there are no messages to
 process it sleeps for a short time frame (about 500ms) and then again checks for
-new messages. Checking for new messages is not expensive, if now new messages
+new messages. Checking for new messages is not expensive, if no new messages
 arrived since the last check (see <<checking_for_new_messages,the next chapter>> for a short
 explanation).
 Currently its sole purpose is to forward signals sent from remote
