@@ -54,17 +54,19 @@ A process can then also be reached via its alias message box.
 The name for an alias message box has to be unique per host, but not per cluster!
 
 ### Send messages
-After creating a message box you're ready to send and receive messages. This is done with the library function `ipc/file/sendMsg()`. This function has two arguments:
+After creating a message box you're ready to send and receive messages. This is done with the library function `ipc/file/sendMsg()`. The function has two arguments:
 
 1. `_messageBox`: The destination message box
 1. `_message`: The actual message
 
-You're basically free to use arbitrary strings as messages, but to enable a receiver to detect from which sender a specific message came from, the proposal is to use a string formed like the following:
+The `_messageBox` has to be specified as full path to the destination's message box.
+You're basically free to use an arbitrary string as `_message`, but to allow a receiver to detect from which sender a specific message came from, the proposal is to use a string formed like the following:
 
 `
-<MESSAGE_TEXT>;<ANSWER_BOX>
+"<MESSAGE_TEXT>;<ANSWER_BOX>"
 `
 
+If the message could be delivered the call will return a status value equal to 0. If there were problems during devlivering (e.g. the destination message box does not exist) the status value will be unequal to 0.
 
 ### Receive message
 
