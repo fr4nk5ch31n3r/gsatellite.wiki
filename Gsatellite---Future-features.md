@@ -7,3 +7,6 @@ System V IPC message queues look like a perfect alternative. [The Linux Programm
 
 ## Notifications
 Sending notifications by e.g. email like OpenPBS for job termination (`-m e`), begin of execution (`-m b`) or abort (`-m a`) could be a nice feature.
+
+## Export specific environment
+Enable special environment variables (e.g. a variable containing the job id, etc.) to the shell that executes the job.
