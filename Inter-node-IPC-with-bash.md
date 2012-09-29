@@ -50,5 +50,15 @@ _aliasInbox=$( ipc/file/createAliasMsgBox "$_inbox" "$_aliasInboxName" )
 
 A process can then also be reached via its alias message box.
 
-**NOTICE**
-The name for an alias message box has to be unique per host, but not per cluster.
+**NOTICE:**
+The name for an alias message box has to be unique per host, but not per cluster!
+
+### Send messages
+After creating a message box you're ready to send and receive messages. This is done with the library function `ipc/file/sendMsg()`. This function has two arguments:
+1. message box: The destination message box
+1. message: The actual message
+
+
+### Receive message
+
+
