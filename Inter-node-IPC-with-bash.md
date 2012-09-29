@@ -77,6 +77,28 @@ _message="Hello World!;$_inbox"
 ipc/file/sendMsg "$_destMsgBox" "$_message"
 [...]
 ```
-### Receive message
 
+### Receive messages
+To receive messages you use the library function `ipc/file/receiveMsg()`. The function has one single argument:
+
+* `_messageBox`: The message box to receive a message from
+
+As with `ipc/file/sendMsg()` the `_messageBox` has to be specified as full path. The function blocks until it can receive a message. Therefore the library also provides a function - `ipc/file/messageAvailable()` - that will only return a status value equal to 0 if at least one message is available in the message box. The function has the same interface as `ipc/file/receiveMsg()`, i.e. one single argument, the message box to check for messages.
+
+Example:
+```bash
+[...]
+while [1]; do
+        if ipc/file/messageAvailable "$_inbox"; then
+                _message=$( ipc/file/receiveMsg "$_inbox" )
+                processMsg "$_message"
+                break
+        else
+                sleep 1
+        fi
+done
+
+exit
+[...]
+```
 
