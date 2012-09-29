@@ -69,7 +69,7 @@ You're basically free to use an arbitrary string as `_message`, but to allow a r
 "<MESSAGE_TEXT>;<ANSWER_BOX>"
 `
 
-If the message could be delivered the call will return a status value equal to 0. If there were problems during delivering (e.g. the destination message box does not exist) the status value will be unequal to 0.
+If the message could be delivered the call will return a status value equal to 0. If there were problems during delivery (e.g. the destination message box does not exist) the status value will be unequal to 0.
 
 Example:
 ```bash
