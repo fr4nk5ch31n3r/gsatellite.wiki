@@ -24,7 +24,7 @@ readonly _MBOXES="$HOME/mboxes"
 [...]
 ```
 
-**NOTICE:**
+**NOTICE: **
 To prevent tampering, `$_MBOXES` should be owner accessible only (i.e. `0700`)!
 
 ### Create message boxes
