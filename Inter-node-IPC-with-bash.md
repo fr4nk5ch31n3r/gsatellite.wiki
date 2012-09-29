@@ -43,7 +43,7 @@ If you want a special message box name for a specific process - maybe because yo
 ```bash
 [...]
 #  create alias inbox
-_aliasInboxName="MySpecialProcessA"
+_aliasInboxName="MyProcessA"
 _aliasInbox=$( ipc/file/createAliasMsgBox "$_inbox" "$_aliasInboxName" )
 [...]
 ```
@@ -66,8 +66,17 @@ You're basically free to use an arbitrary string as `_message`, but to allow a r
 "<MESSAGE_TEXT>;<ANSWER_BOX>"
 `
 
-If the message could be delivered the call will return a status value equal to 0. If there were problems during devlivering (e.g. the destination message box does not exist) the status value will be unequal to 0.
+If the message could be delivered the call will return a status value equal to 0. If there were problems during delivering (e.g. the destination message box does not exist) the status value will be unequal to 0.
 
+Example:
+```bash
+[...]
+_destMsgBox="/home/you/mboxes/hostb.domain/MyProcessB"
+_message="Hello World!;$_inbox"
+
+ipc/file/sendMsg "$_destMsgBox" "$_message"
+[...]
+```
 ### Receive message
 
 
