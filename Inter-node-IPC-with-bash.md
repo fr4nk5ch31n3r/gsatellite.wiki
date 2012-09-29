@@ -56,8 +56,14 @@ The name for an alias message box has to be unique per host, but not per cluster
 ### Send messages
 After creating a message box you're ready to send and receive messages. This is done with the library function `ipc/file/sendMsg()`. This function has two arguments:
 
-1. message box: The destination message box
-1. message: The actual message
+1. `_messageBox`: The destination message box
+1. `_message`: The actual message
+
+You're basically free to use arbitrary strings as messages, but to enable a receiver to detect from which sender a specific message came from, the proposal is to use a string formed like the following:
+
+`
+<MESSAGE_TEXT>;<ANSWER_BOX>
+`
 
 
 ### Receive message
