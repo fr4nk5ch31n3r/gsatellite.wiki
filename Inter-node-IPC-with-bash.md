@@ -37,7 +37,7 @@ _inbox=$( ipc/file/createMsgBox "$_inboxName" )
 [...]
 ```
 
-By default this should use the own PID as first part of the name plus a '.' and an arbitrary string afterwards. The example above shows a convenient naming. `ipc/file/createMsgBox()` will return the full path to the message box. This includes the "$_MBOXES" string as prefix and the fully qualified domain name (FQDN) of the host the process is running on as super directory, e.g. `/home/you/mboxes/yourhost.domain/12345.inbox`.
+By default this should use the own PID as first part of the name plus a '.' and an arbitrary string afterwards. The example above shows a convenient naming. `ipc/file/createMsgBox()` will return the full path to the message box. This includes the `$_MBOXES` string as prefix and the fully qualified domain name (FQDN) of the host the process is running on as super directory, e.g. `/home/you/mboxes/yourhost.domain/12345.inbox`.
 If you want a special message box name for a specific process - maybe because you don't want to remember the PIDs of your processes, you can create an alias message box in addition:
 
 ```bash
