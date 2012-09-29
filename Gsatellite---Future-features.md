@@ -2,6 +2,7 @@
 
 ## Using System V IPC for intra-node IPC
 The currently used messaging system for gsatellite was designed with inter-node IPC in mind. It works on shared (inter-/intra-node IPC possible) file systems like NFS and non-shared file systems (only intra-node IPC possible). But if gsatellite is only used on a single machine the ability for inter-node IPC is not needed. Therefore different (and maybe better performing) mechanisms could be used in such a setup.
+
 System V IPC message queues look like a perfect alternative. [The Linux Programmer's Guide](tldp.org/LDP/lpg/lpg.html) provides a good [introduction](http://tldp.org/LDP/lpg/node27.html) to SysV IPC message queues and also the [source code](http://tldp.org/LDP/lpg/node45.html) for a small tool that can be used from the shell to access these facilities.
 
 ## Notifications
