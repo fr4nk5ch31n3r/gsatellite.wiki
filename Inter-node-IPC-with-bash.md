@@ -24,7 +24,7 @@ readonly _MBOXES="$HOME/mboxes"
 [...]
 ```
 
-**NOTICE: **
+**NOTICE:**
 To prevent tampering, `$_MBOXES` should be owner accessible only (i.e. `0700`)!
 
 ### Create message boxes
@@ -53,7 +53,7 @@ _aliasInbox=$( ipc/file/createAliasMsgBox "$_inbox" "$_aliasInboxName" )
 
 A process can then also be reached via its alias message box.
 
-**NOTICE: **
+**NOTICE:**
 The name for an alias message box has to be unique per host, but not per cluster!
 
 ### Send messages
