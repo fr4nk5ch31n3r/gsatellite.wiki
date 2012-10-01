@@ -1,5 +1,7 @@
 # Inter-node IPC with bash
 
+<meta name="keywords" content="Stichwort, Stichwort 2, Stichwort 3" />
+
 ## Keywords
 Inter-node IPC, Distributed IPC, Message passing, bash
 
