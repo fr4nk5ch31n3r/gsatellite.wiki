@@ -1,9 +1,6 @@
 # Inter-node IPC with bash
 
-<meta name="keywords" content="Stichwort, Stichwort 2, Stichwort 3" />
-
-## Keywords
-Inter-node IPC, Distributed IPC, Message passing, bash
+<meta name="keywords" content="Inter-node IPC, Distributed IPC, Message passing, bash" />
 
 ## Introduction
 Gsatellite uses a [bash library](https://github.com/fr4nk5ch31n3r/gsatellite/blob/master/lib/ipc/file.bashlib) that provides inter-node IPC when used on a shared file system like NFS. This library provides message boxes (similar to message queues) and send and receive functions.
