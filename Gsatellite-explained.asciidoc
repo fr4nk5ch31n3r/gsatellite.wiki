@@ -17,7 +17,7 @@ v0.2.0, September 2012: Added to gsatellite GitHub repo as wiki page.
 
 _Gsatellite_ - or short _gsat_ - is a rather complete set of tools that in
 combination provide a small job scheduler for personal use. In combination with
-https://github.com/fr4nk5ch31n3r/gtransfer[_gtransfer_], gsat allows to submit and schedule possibly long running data
+https://github.com/fr4nk5ch31n3r/gtransfer[_gtransfer_], gsat allows to submit and schedule possibly long running GridFTP data
 transfer jobs and let them run and be monitored by a process under full control
 of but without the need of interference by a user. This way a user can log in to
 one or multiple (frontend) machines, submit his jobs, leave and let gsat take
