@@ -1,4 +1,4 @@
-# Gsatellite - Future features
+# Gsatellite - Future features / ideas
 
 ## Using System V IPC for intra-node IPC
 The currently used messaging system for gsatellite was designed with inter-node IPC in mind. It works on shared (inter-/intra-node IPC possible) file systems like NFS and non-shared file systems (only intra-node IPC possible). But if gsatellite is only used on a single machine the ability for inter-node IPC is not needed. Therefore different (and maybe better performing) mechanisms could be used in such a setup.
@@ -7,6 +7,14 @@ System V IPC message queues look like a perfect alternative. [The Linux Programm
 
 ## Notifications
 Sending notifications by e.g. email like OpenPBS for job termination (`-m e`), begin of execution (`-m b`) or abort (`-m a`) could be a nice feature. Could be realized by specific service hooks in gsatlc.
+
+A background process could wake up gsatlc before a used GSI proxy certificate expires. Gsatlc could then notify a user to extend the lifetime of the used proxy certificate:
+
+1. get the lifetime of the proxy certificate in seconds
+1. substract 1 hour (3600s) and fork a background process that sleeps for the remaining time in seconds
+1. after the time is up, the background process sends a message to gsatlc and wakes it with SIGCONT
+1. gsatlc sends a message to the user (and hopes for the best ;)
+
 
 ## Export specific environment
 Enable special environment variables (e.g. a variable containing the job id, etc.) to the shell that executes the job.
