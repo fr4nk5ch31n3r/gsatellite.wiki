@@ -6,7 +6,25 @@ The currently used messaging system for gsatellite was designed with inter-node 
 System V IPC message queues look like a perfect alternative. [The Linux Programmer's Guide](http://tldp.org/LDP/lpg/lpg.html) provides a good [introduction](http://tldp.org/LDP/lpg/node27.html) to SysV IPC message queues and also the [source code](http://tldp.org/LDP/lpg/node45.html) for a small tool that can be used from the shell to access these facilities.
 
 ## Notifications
-Sending notifications by e.g. email like OpenPBS for job termination (`-m e`), begin of execution (`-m b`) or abort (`-m a`) could be a nice feature. Could be realized by specific service hooks in gsatlc.
+Sending notifications by e.g. email like OpenPBS for job termination (`-m e`), begin of execution (`-m b`) or abort (`-m a`) could be a nice feature. Could be implemented by specific service hooks in gsatlc.
+
+```shell
+gsatlc/onEvent()
+{
+        local _event="$1"
+        #  info or env vars provided by gsatlc
+        local _info="$2"
+
+        #  call user or system provided scripts from service dir named after the triggered event
+        for _script in [...]/services/on${_event}/*; do
+                if [[ -x "$_script" && -r "$_script" ]]; then
+                        "$_script" &
+                fi
+        done
+
+        return
+}
+```
 
 A background process could wake up gsatlc before a used GSI proxy certificate expires. Gsatlc could then notify a user to extend the lifetime of the used proxy certificate:
 
