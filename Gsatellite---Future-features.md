@@ -6,7 +6,9 @@ The currently used messaging system for gsatellite was designed with inter-node 
 System V IPC message queues look like a perfect alternative. [The Linux Programmer's Guide](http://tldp.org/LDP/lpg/lpg.html) provides a good [introduction](http://tldp.org/LDP/lpg/node27.html) to SysV IPC message queues and also the [source code](http://tldp.org/LDP/lpg/node45.html) for a small tool that can be used from the shell to access these facilities.
 
 ## Notifications
-Sending notifications by e.g. email like OpenPBS for job termination (`-m e`), begin of execution (`-m b`) or abort (`-m a`) could be a nice feature. Could be implemented by specific service hooks in gsatlc.
+Sending notifications by e.g. email like OpenPBS/Torque for job termination (`-m e`), begin of execution (`-m b`) or abort (`-m a`) could be a nice feature. Could be implemented by specific service hooks in `gsatlc`. E.g. `gsatlc` could call an `onEvent()` function and provide the event and other information (like job id, job exit value, etc.).
+
+Exemplary `onEvent()` function:
 
 ```shell
 gsatlc/onEvent()
