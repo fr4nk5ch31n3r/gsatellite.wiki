@@ -48,5 +48,11 @@ A background process could wake up gsatlc before a used GSI proxy certificate ex
 1. after the time is up, the background process sends a message to gsatlc and wakes it with SIGCONT
 1. gsatlc sends a message to the user (and hopes for the best ;)
 
+## Small file stage in/out
+
+Small files could be staged in/out by gqsub. The file size could be checked and a user could
+be notified, if the file size exceeds certain limits. A use case for small file stage in/out
+would be tgftp batch files for batch tests.
+
 ## Export specific environment
 Enable special environment variables (e.g. a variable containing the job id, etc.) to the shell that executes the job.
