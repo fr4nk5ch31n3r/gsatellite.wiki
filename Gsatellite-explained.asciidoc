@@ -51,7 +51,7 @@ gsatlc::
         gsatellite launch control (resource manager and scheduler)
 
 sigfwd::
-        signal forwarder (responsible for internode signal delivering)
+        signal forwarder (responsible for inter-node signal delivering)
 
 sputnik::
         gsatellite job runner
@@ -149,7 +149,7 @@ not expensive.
 image::https://github.com/fr4nk5ch31n3r/gsatellite/raw/master/src/pix/png/gsatellite_receiveMsg.png[]
 
 Of course gsatellite also works on non-shared file systems, but using a shared
-file system allows for internode communication. On systems that use round robin
+file system allows for inter-node communication. On systems that use round robin
 DNS for multiple frontends (e.g. Cray systems) this enables a user to
 transparently use gsatellite from whatever frontend he is currently logged in,
 even if the frontend changes later.
