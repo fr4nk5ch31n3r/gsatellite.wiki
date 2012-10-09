@@ -112,7 +112,7 @@ image::https://github.com/fr4nk5ch31n3r/gsatellite/raw/master/src/pix/png/gsatel
 === General information ===
 
 All gsatellite processes communicate with each other via messages and signals.
-Gsatellite uses library functions for this interprocess communication. Hence
+Gsatellite uses library functions for this interprocess communication (IPC). Hence
 also different implementations can be used later (e.g. provided by compiled
 programs).
 The current implemention of this library (file.bashlib) is done in bash and
@@ -122,7 +122,9 @@ This is neither high performance nor very quick, but does not require anything
 that is not available by default on a supercomputer (frontend). In addition its
 security is as good as the security of the file system that is used (e.g. by
 default gsatellite processes only communicate via a directory with 0700
-permissions in the home directory of a user).
+permissions in the home directory of a user). Another advantage of this
+implementation is, that it does not require additional socket connections when
+doing intra-node IPC.
 
 Each gsatellite process has at least one message box (a directory) and each
 message is simply a file. In contrast to having files as message boxes and
