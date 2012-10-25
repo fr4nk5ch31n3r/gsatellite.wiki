@@ -124,7 +124,7 @@ security is as good as the security of the file system that is used (e.g. by
 default gsatellite processes only communicate via a directory with 0700
 permissions in the home directory of a user). Another advantage of this
 implementation is, that it does not require additional socket connections when
-doing intra-node IPC.
+doing inter-node IPC.
 
 Each gsatellite process has at least one message box (a directory) and each
 message is simply a file. In contrast to having files as message boxes and
