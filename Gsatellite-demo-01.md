@@ -131,3 +131,144 @@ running         00015           nfs-client2.asc fail.job
 The first job has already terminated and exited with `0` ( _finished_ state). Our second job is currently in the _running_ state. Let's wait some time for it to terminate. Later there will be an additional functionality available that provides a tool (`gqwait`) that will block until a job identified by its ID has
 terminated.
 
+```
+$ gqstat
+   job.state          job.id    job.execHost        job.name
+------------    ------------    ------------    ------------
+finished        00014           nfs-client2.asc succeed.job
+failed          00015           nfs-client2.asc fail.job
+```
+
+As expected our second job exited with `!0` ( _failed_ state). By default gsatlc uses a _FIFO_ scheduler, hence submitted jobs will execute in the order of their submission (i.e. jobs with greater IDs will execute after jobs with smaller IDs). To see the FIFO scheduling in action we'll now submit multiple jobs in a row.
+
+```
+$ gqsub tmp/gsat_demo/succeed.job
+00016
+$ gqsub tmp/gsat_demo/succeed.job
+00017
+$ gqsub tmp/gsat_demo/succeed.job
+00018
+$ gqsub tmp/gsat_demo/succeed.job
+00019
+$ gqsub tmp/gsat_demo/fail.job
+00020
+$ gqsub tmp/gsat_demo/fail.job
+00021
+$ gqsub tmp/gsat_demo/fail.job
+00022
+$ gqsub tmp/gsat_demo/fail.job
+00023
+```
+
+After issuing a "qqstat running" you'll see, that only one job is running at a time:
+
+```
+$ gqstat running                                                       
+   job.state          job.id    job.execHost        job.name
+------------    ------------    ------------    ------------
+running         00018           nfs-client2.asc succeed.job
+```
+
+***
+
+## MANIPULATE EXECUTION ORDER ##
+The next job that will be executed after the current running job with ID `00020` is the one with ID `00021`. To change this, e.g. if we want to make sure a specific job will be executed now or next, we can put a hold on a job using `gqhold`:
+
+```
+$ gqhold 00021
+$ gqstat
+   job.state          job.id    job.execHost        job.name
+------------    ------------    ------------    ------------
+finished        00014           nfs-client2.asc succeed.job
+failed          00015           nfs-client2.asc fail.job
+finished        00016           nfs-client2.asc succeed.job
+finished        00017           nfs-client2.asc succeed.job
+finished        00018           nfs-client2.asc succeed.job
+finished        00019           nfs-client2.asc succeed.job
+running         00020           nfs-client2.asc fail.job
+held            00021                           fail.job
+queued          00022                           fail.job
+queued          00023                           fail.job
+```
+
+We can now wait until job `00022` has started and then remove the hold from `00021` with gqrls:
+
+```
+$ gqstat                                                               
+   job.state          job.id    job.execHost        job.name
+------------    ------------    ------------    ------------
+finished        00014           nfs-client2.asc succeed.job
+failed          00015           nfs-client2.asc fail.job
+finished        00016           nfs-client2.asc succeed.job
+finished        00017           nfs-client2.asc succeed.job
+finished        00018           nfs-client2.asc succeed.job
+finished        00019           nfs-client2.asc succeed.job
+failed          00020           nfs-client2.asc fail.job
+held            00021                           fail.job
+running         00022                           fail.job
+queued          00023                           fail.job
+
+$ gqrls 00021
+
+$ gqstat                                                               
+   job.state          job.id    job.execHost        job.name
+------------    ------------    ------------    ------------
+finished        00014           nfs-client2.asc succeed.job
+failed          00015           nfs-client2.asc fail.job
+finished        00016           nfs-client2.asc succeed.job
+finished        00017           nfs-client2.asc succeed.job
+finished        00018           nfs-client2.asc succeed.job
+finished        00019           nfs-client2.asc succeed.job
+failed          00020           nfs-client2.asc fail.job
+running         00021                           fail.job
+failed          00022                           fail.job
+queued          00023                           fail.job
+```
+
+Now after 00022 has finished, 00021 was started.
+
+```
+$ gqstat                                                               
+   job.state          job.id    job.execHost        job.name
+------------    ------------    ------------    ------------
+finished        00014           nfs-client2.asc succeed.job
+failed          00015           nfs-client2.asc fail.job
+finished        00016           nfs-client2.asc succeed.job
+finished        00017           nfs-client2.asc succeed.job
+finished        00018           nfs-client2.asc succeed.job
+finished        00019           nfs-client2.asc succeed.job
+failed          00020           nfs-client2.asc fail.job
+failed          00021           nfs-client2.asc fail.job
+failed          00022           nfs-client2.asc fail.job
+running         00023           nfs-client2.asc fail.job
+
+$ gqstat                                                               
+   job.state          job.id    job.execHost        job.name
+------------    ------------    ------------    ------------
+finished        00014           nfs-client2.asc succeed.job
+failed          00015           nfs-client2.asc fail.job
+finished        00016           nfs-client2.asc succeed.job
+finished        00017           nfs-client2.asc succeed.job
+finished        00018           nfs-client2.asc succeed.job
+finished        00019           nfs-client2.asc succeed.job
+failed          00020           nfs-client2.asc fail.job
+failed          00021           nfs-client2.asc fail.job
+failed          00022           nfs-client2.asc fail.job
+running         00023           nfs-client2.asc fail.job
+
+$ gqstat                                                               
+   job.state          job.id    job.execHost        job.name
+------------    ------------    ------------    ------------
+finished        00014           nfs-client2.asc succeed.job
+failed          00015           nfs-client2.asc fail.job
+finished        00016           nfs-client2.asc succeed.job
+finished        00017           nfs-client2.asc succeed.job
+finished        00018           nfs-client2.asc succeed.job
+finished        00019           nfs-client2.asc succeed.job
+failed          00020           nfs-client2.asc fail.job
+failed          00021           nfs-client2.asc fail.job
+failed          00022           nfs-client2.asc fail.job
+failed          00023           nfs-client2.asc fail.job
+```
+
+## END OF DEMO ##
