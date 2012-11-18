@@ -128,6 +128,6 @@ finished        00014           nfs-client2.asc succeed.job
 running         00015           nfs-client2.asc fail.job
 ```
 
-The first job has already terminated and exited with `0` (_finished_ state). Our second job is currently in the _running_ state. Let's wait some time for it to terminate. Later there will be an additional functionality available that provides a tool (`gqwait`) that will block until a job identified by its ID has
+The first job has already terminated and exited with `0` ( _finished_ state). Our second job is currently in the _running_ state. Let's wait some time for it to terminate. Later there will be an additional functionality available that provides a tool (`gqwait`) that will block until a job identified by its ID has
 terminated.
 
