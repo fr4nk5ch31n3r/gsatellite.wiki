@@ -1,23 +1,23 @@
-This is sort of transcript for a Shelr video showing basic usage of gsatellite. The video is available [here](http://shelr.tv/records/50a8d9969660807dc7000184).
+This is sort of transcript for a [Shelr](http://shelr.tv/) video showing basic usage of gsatellite. The video is available [here](http://shelr.tv/records/50a8d9969660807dc7000184). Please read [Gsatellite explained](https://github.com/fr4nk5ch31n3r/gsatellite/wiki/Gsatellite-explained) for reference.
 
 ## GSATELLITE DEMO ##
 This demo makes use of three hosts in total. There is one NFS server available:
-* nfs-server.asc
+* `nfs-server.asc`
 
 There are two NFS client systems available:
-* nfs-client1.asc
-* nfs-client2.asc
+* `nfs-client1.asc`
+* `nfs-client2.asc`
 
 ***
 
 ## AVAILABLE GSATELLITE COMMANDS ##
-We start by logging into one of the two NFS client systems. As gsatellite can do inter-node IPC it makes no difference to which system a user connects. But for this demo we assume the gsatellite launch control (gsatlc) is running on nfs-client2.asc and the user logs into nfs-client1.asc.
+We start by logging into one of the two NFS client systems. As gsatellite can do _inter-node IPC_ it makes no difference to which system a user connects. But for this demo we assume the _gsatellite launch control_ (`gsatlc`) is running on `nfs-client2.asc` and the user logs into `nfs-client1.asc`.
 
 ```
 $ ssh johndoe@nfs-client1
 ```
 
-Users can access gsatellite via the gsatellite controller (gsatctl):
+Users can access gsatellite via the _gsatellite controller_ (`gsatctl`):
 
 ```
 $ gsatctl
@@ -33,16 +33,16 @@ usage: gsatctl [--help]
  
 ```
 
-Gsatctl is a multi-call script, hence the main functions can also be used by short name links:
+`gsatctl` is a _multi-call script_, hence the main functions can also be used by short name links:
 
 ```
 $ gq[TAB][TAB]
 gqdel gqhold gqrls gqstat gqsub
 ```
 
-People familiar with OpenPBS will recognize that the names are designed to reflect the tools available there.
+People familiar with _OpenPBS_ will recognize that the names are designed to reflect the tools available there.
 
-To get an overview of running or terminated jobs use gqstat:
+To get an overview of running or terminated jobs use `gqstat`:
 
 ```
 $ gqstat
@@ -54,8 +54,8 @@ failed          00012           nfs-client2.asc fail.job
 finished        00013           nfs-client2.asc succeed.job
 ```
 
-As you can see, all of johndoe's jobs terminated already. Some finished (i.e. exited with 0) and some failed (i.e. exited with !0). To keep things easy I've created two basic jobs for this demo:
-* succeed.job
+As you can see, all of johndoe's jobs terminated already. Some finished (i.e. exited with `0`) and some failed (i.e. exited with `!0`). To keep things easy I've created two basic jobs for this demo:
+* `succeed.job`
 
 ```
 $ cat tmp/gsat_demo/succeed.job
@@ -70,15 +70,15 @@ sleep 20
 exit
 ```
 
-...which sleeps 20s and always exits with 0. And...
-* fail.job
+...which sleeps 20s and always exits with `0`. And...
+* `fail.job`
 
-...which is basically the same script, but uses /bin/false to always exit with 1.
+...which is basically the same script, but uses `/bin/false` to always exit with `1`.
 
 ****
 
 ## JOB SUBMISSION ##
-To submit a job use gqsub and a prepared job script. But before submission let's do some cleanup:
+To submit a job use `gqsub` and a prepared job script. But before submission let's do some cleanup:
 
 ```
 $ gqstat
@@ -111,7 +111,7 @@ $ gqsub tmp/gsat_demo/succeed.job
 00014
 ```
 
-Gqsub (or "gsatctl --qsub <JOB>") returns the job ID after the submission has finished. This ID is needed to interact with a submitted job.
+`gqsub` (or `gsatctl --qsub <JOB>`) returns the job ID after the submission has finished. This ID is needed to interact with a submitted job.
 
 ```
 $ gqsub tmp/gsat_demo/fail.job
@@ -139,7 +139,7 @@ finished        00014           nfs-client2.asc succeed.job
 failed          00015           nfs-client2.asc fail.job
 ```
 
-As expected our second job exited with `!0` ( _failed_ state). By default gsatlc uses a _FIFO_ scheduler, hence submitted jobs will execute in the order of their submission (i.e. jobs with greater IDs will execute after jobs with smaller IDs). To see the FIFO scheduling in action we'll now submit multiple jobs in a row.
+As expected our second job exited with `!0` ( _failed_ state). By default `gsatlc` uses a _FIFO_ scheduler, hence submitted jobs will execute in the order of their submission (i.e. jobs with greater IDs will execute after jobs with smaller IDs). To see the FIFO scheduling in action we'll now submit multiple jobs in a row.
 
 ```
 $ gqsub tmp/gsat_demo/succeed.job
@@ -160,7 +160,7 @@ $ gqsub tmp/gsat_demo/fail.job
 00023
 ```
 
-After issuing a "qqstat running" you'll see, that only one job is running at a time:
+After issuing a `qqstat running` you'll see, that only one job is running at a time:
 
 ```
 $ gqstat running                                                       
@@ -172,7 +172,7 @@ running         00018           nfs-client2.asc succeed.job
 ***
 
 ## MANIPULATE EXECUTION ORDER ##
-The next job that will be executed after the current running job with ID `00020` is the one with ID `00021`. To change this, e.g. if we want to make sure a specific job will be executed now or next, we can put a hold on a job using `gqhold`:
+The next job that will be executed after the current running job with ID `00020` is the one with ID `00021`. To change this, e.g. if we want to make sure a specific job will be executed now or next, we can put a _hold_ on a job using `gqhold`:
 
 ```
 $ gqhold 00021
@@ -191,7 +191,7 @@ queued          00022                           fail.job
 queued          00023                           fail.job
 ```
 
-We can now wait until job `00022` has started and then remove the hold from `00021` with gqrls:
+We can now wait until job `00022` has started and then remove the hold from `00021` with `gqrls`:
 
 ```
 $ gqstat                                                               
@@ -225,7 +225,7 @@ failed          00022                           fail.job
 queued          00023                           fail.job
 ```
 
-Now after 00022 has finished, 00021 was started.
+Now after `00022` has finished, `00021` was started.
 
 ```
 $ gqstat                                                               
