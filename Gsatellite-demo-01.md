@@ -11,7 +11,7 @@ There are two NFS client systems available:
 ***
 
 ## AVAILABLE GSATELLITE COMMANDS ##
-We start by logging into one of the two NFS client systems. As gsatellite can do _inter-node IPC_ it makes no difference to which system a user connects. But for this demo we assume the _gsatellite launch control_ (`gsatlc`) is running on `nfs-client2.asc` and the user logs into `nfs-client1.asc`.
+We start by logging into one of the two NFS client systems. As gsatellite can do [_inter-node IPC_](https://github.com/fr4nk5ch31n3r/gsatellite/wiki/Inter-node-IPC-with-bash) it makes no difference to which system a user connects. But for this demo we assume the _gsatellite launch control_ (`gsatlc`) is running on `nfs-client2.asc` and the user logs into `nfs-client1.asc`.
 
 ```
 $ ssh johndoe@nfs-client1
