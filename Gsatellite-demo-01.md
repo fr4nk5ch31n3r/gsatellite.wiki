@@ -30,7 +30,7 @@ usage: gsatctl [--help]
        gsatctl --qstat [jobState]
 
 --help gives more information
-
+ 
 ```
 
 Gsatctl is a multi-call script, hence the main functions can also be used by short name links:
@@ -58,5 +58,76 @@ As you can see, all of johndoe's jobs terminated already. Some finished (i.e. ex
 * succeed.job
 
 ```
+$ cat tmp/gsat_demo/succeed.job
+#!/bin/bash
+
+# always succeed
+
+sleep 20
+
+/bin/true
+
+exit
+```
+
+...which sleeps 20s and always exits with 0. And...
+* fail.job
+
+...which is basically the same script, but uses /bin/false to always exit with 1.
+
+****
+
+## JOB SUBMISSION ##
+To submit a job use gqsub and a prepared job script. But before submission let's do some cleanup:
 
 ```
+$ gqstat
+   job.state          job.id    job.execHost        job.name
+------------    ------------    ------------    ------------
+finished        00010           nfs-client2.asc succeed.job
+finished        00011           nfs-client2.asc succeed.job
+failed          00012           nfs-client2.asc fail.job
+finished        00013           nfs-client2.asc succeed.job
+
+$ gqdel 00010
+$ gqdel 00012
+$ gqstat
+   job.state          job.id    job.execHost        job.name
+------------    ------------    ------------    ------------
+finished        00011           nfs-client2.asc succeed.job
+finished        00013           nfs-client2.asc succeed.job
+
+$ gqdel 00011
+$ gqdel 00013
+$ gqstat
+   job.state          job.id    job.execHost        job.name
+------------    ------------    ------------    ------------
+```
+
+Let's submit two jobs now:
+
+```
+$ gqsub tmp/gsat_demo/succeed.job
+00014
+```
+
+Gqsub (or "gsatctl --qsub <JOB>") returns the job ID after the submission has finished. This ID is needed to interact with a submitted job.
+
+```
+$ gqsub tmp/gsat_demo/fail.job
+00015
+```
+
+Now let's check what's currently running:
+
+```
+$ gqstat
+   job.state          job.id    job.execHost        job.name
+------------    ------------    ------------    ------------
+finished        00014           nfs-client2.asc succeed.job
+running         00015           nfs-client2.asc fail.job
+```
+
+The first job has already terminated and exited with `0` (_finished_ state). Our second job is currently in the _running_ state. Let's wait some time for it to terminate. Later there will be an additional functionality available that provides a tool (`gqwait`) that will block until a job identified by its ID has
+terminated.
+
