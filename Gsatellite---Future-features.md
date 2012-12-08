@@ -24,7 +24,7 @@ gt -s gsiftp://gridftp.domain1.tld:2811/~/my_files/* -d gsiftp://gridftp.domain2
 
 ```
 
-...to the email address corresponding to the gsatellite host(s). After processing (check sender, check signature, decrypt) and submission of the job (the body of the email), the user is sent an email containing the job ID.
+...to the email address corresponding to the gsatellite host(s). After processing (check sender, check signature, decrypt) and submission of the job (the body of the email), the user is sent an email signed by gsatellite containing the job ID.
 
 ```
 jobId:12345
