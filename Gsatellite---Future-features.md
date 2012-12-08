@@ -35,7 +35,7 @@ Users should be able to use their preferred email client, given the fact that it
 
 ### gqwait ###
 
-An additional functionality for `gsatctl`. This should allow to wait on a job to finish. Possible implementation could like like the following:
+An additional functionality for `gsatctl`. This should allow to wait on a job to finish. Possible implementations could look like the following:
 
 1. On `gqwait` invocation `gsatctl` forks a background child that stops itself (using `SIGSTOP`) right after the start. At the same time `gsatctl` contacts `gsatlc` and _registers_ a sort of callback that will wakeup (using `SIGCONT`) that specific child when the related job has terminated. After contacting `gsatlc`, `gsatctl` will just wait for its child to finish (e.g. with `wait %1`).
 
