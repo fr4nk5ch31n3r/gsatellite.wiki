@@ -4,8 +4,43 @@
 
 ### gqwait ###
 
-An additional functionality for `gsatctl`. This should allow to wait on a job to finish. A possible implementation could like like the following:
-On `gqwait` invocation `gsatctl` forks a background child that stops itself (using `SIGSTOP`) right after the start. At the same time `gsatctl` contacts `gsatlc` and _registers_ a sort of callback that will wakeup (using `SIGCONT`) that specific child when the related job has terminated. After contacting `gsatlc`, `gsatctl` will just wait for its child to finish (e.g. with `wait %1`).
+An additional functionality for `gsatctl`. This should allow to wait on a job to finish. Possible implementation could like like the following:
+
+1. On `gqwait` invocation `gsatctl` forks a background child that stops itself (using `SIGSTOP`) right after the start. At the same time `gsatctl` contacts `gsatlc` and _registers_ a sort of callback that will wakeup (using `SIGCONT`) that specific child when the related job has terminated. After contacting `gsatlc`, `gsatctl` will just wait for its child to finish (e.g. with `wait %1`).
+
+1. On `gqwait` invocation `gsatctl` forks a background child that blocks execution by _reading_ from an empty FIFO (which should have been prepared by `gsatctl`). At the same time `gsatctl` contacts `gsatlc` and _registers_ a sort of callback that will terminate that specific child when the related job has terminated. After contacting `gsatlc`, `gsatctl` will just wait for its child to finish (e.g. with `wait %1`).
+
+```shell
+#!/bin/bash
+
+child()
+{
+	echo "child" 1>&2
+	
+	read <FIFO
+	#read
+	
+	return
+}
+
+echo "father" 1>&2
+echo "own pid: $$" 1>&2
+
+mkfifo FIFO
+
+child &
+
+echo "child pid: $!" 1>&2
+
+wait %1
+
+rm FIFO
+
+exit
+```
+
+Implementation (1) does not work, because as soon as the child pauses itself with `SIGSTOP` the call to `wait` returns and the father exits. Implementation (2) is working and blocks execution of the father (will be `gsatctl` in the end) without the demand for busy waiting.
+
 
 ### Using System V IPC for intra-node IPC ###
 The currently used messaging system for gsatellite was designed with inter-node IPC in mind. It works on shared (inter-/intra-node IPC possible) file systems like NFS and non-shared file systems (only intra-node IPC possible). But if gsatellite is only used on a single machine the ability for inter-node IPC is not needed. Therefore different (and maybe better performing) mechanisms could be used in such a setup.
