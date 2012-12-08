@@ -2,6 +2,37 @@
 
 ## Not implemented yet ##
 
+### email interface ###
+
+Allow job submission and manipulation with emails. The used emails have to meet at least the following requirement:
+
+* Emails have to be sent by a user registered on the gsatellite host(s).
+* Emails have to be signed by a user registered on the gsatellite host(s).
+
+Unsigned emails, emails with an invalid signature or emails from senders not registered on the gsatellite host(s) are removed. Emails are encrypted by default (depending on the destination (i.e. gsatellite or user) the respective public keys are used for encryption) but encryption is not required.
+
+**Example:**
+
+A user sends a mail signed with his X.509 certificate containing the following body:
+
+```shell
+#!/bin/bash
+# job type
+#GSAT -T gtransfer
+
+gt -s gsiftp://gridftp.domain1.tld:2811/~/my_files/* -d gsiftp://gridftp.domain2.tld:2811/~/my_destination/
+
+```
+
+...to the email address corresponding to the gsatellite host(s). After processing (check sender, check signature, decrypt) and submission of the job (the body of the email), the user is sent an email containing the job ID.
+
+```
+jobId:12345
+```
+
+Users should be able to use their preferred email client, given the fact that it is capable of signing an email message with an X.509 certificate.
+
+
 ### gqwait ###
 
 An additional functionality for `gsatctl`. This should allow to wait on a job to finish. Possible implementation could like like the following:
