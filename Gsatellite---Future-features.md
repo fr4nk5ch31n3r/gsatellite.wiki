@@ -2,6 +2,11 @@
 
 ## Not implemented yet ##
 
+### follow job execution ###
+
+Allow a user to follow job execution, i.e. watch `stdout` and `stderr` in real-time. This could be done by
+using `tail -f` on the special job files `job.stdout` and `job.stderr`.
+
 ### email interface ###
 
 Allow job submission and manipulation with emails. The used emails have to meet at least the following requirement:
