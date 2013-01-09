@@ -5,7 +5,11 @@
 ### follow job execution ###
 
 Allow a user to follow job execution, i.e. watch `stdout` and `stderr` in real-time. This could be done by
-using `tail -f` on the special job files `job.stdout` and `job.stderr`.
+using `tail -f` on the special job files `job.stdout` and `job.stderr`. Another option would be to use `watch` and `tail` in combination, e.g.:
+
+```shell
+watch 'tail job.stdout job.stderr'
+```
 
 ### email interface ###
 
