@@ -64,7 +64,7 @@ johndoe@nfs-client2:~/tmp/gsat_tests$ gqsub succeed.job
 00070
 ```
 
-The first job's already `finished` and the second is in `running` state:
+Let's check which jobs have terminated already:
 ```
 johndoe@nfs-client2:~/tmp/gsat_tests$ gqstat
    job.state	      job.id	job.execHost	    job.name
@@ -78,7 +78,7 @@ queued      	00069       	            	succeed.job
 queued      	00070       	            	succeed.job 
 ```
 
-Let's wait until the gtransfer job is started:
+Then wait until the gtransfer job is started:
 ```
 johndoe@nfs-client2:~/tmp/gsat_tests$ gqstat
    job.state	      job.id	job.execHost	    job.name
@@ -194,5 +194,14 @@ finished    	00068       	nfs-client1.asc	succeed.job
 finished    	00069       	nfs-client1.asc	succeed.job 
 running     	00070       	            	succeed.job 
 ```
+
+A gtransfer job is automatically restarted by gsatellite only if the job is considered restartable (i.e. a temporary error assumed) but not if the job exits because of e.g. wrong usage. Because of this, the second
+gtransfer job just fails and is not restarted automatically by gsatellite:
+
+```
+gqstat
+```
+
+
 
 ## END OF DEMO ##
