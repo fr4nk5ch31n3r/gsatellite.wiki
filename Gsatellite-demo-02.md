@@ -1,3 +1,4 @@
+```
 johndoe@nfs-client2:~/tmp/gsat_tests$ gqstat
    job.state	      job.id	job.execHost	    job.name
 ------------	------------	------------	------------
@@ -115,3 +116,20 @@ finished    	00067       	nfs-client1.asc	succeed.job
 finished    	00068       	nfs-client1.asc	succeed.job 
 finished    	00069       	nfs-client1.asc	succeed.job 
 finished    	00070       	nfs-client1.asc	succeed.job
+```
+
+
+```
+johndoe@nfs-client1:~/.gsatellite/gschedule/jobs$ killall globus-url-copy
+johndoe@nfs-client1:~/.gsatellite/gschedule/jobs$ cat 00066.d/job.restarts 
+1
+johndoe@nfs-client1:~/.gsatellite/gschedule/jobs$ killall globus-url-copy
+johndoe@nfs-client1:~/.gsatellite/gschedule/jobs$ cat 00066.d/job.restarts 
+2
+johndoe@nfs-client1:~/.gsatellite/gschedule/jobs$ killall globus-url-copy
+johndoe@nfs-client1:~/.gsatellite/gschedule/jobs$ cat 00066.d/job.restarts 
+3
+johndoe@nfs-client1:~/.gsatellite/gschedule/jobs$ killall globus-url-copy
+johndoe@nfs-client1:~/.gsatellite/gschedule/jobs$ cat 00066.d/job.restarts 
+3
+```
