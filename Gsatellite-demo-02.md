@@ -30,7 +30,7 @@ johndoe@nfs-client2:~/tmp/gsat_tests$ cat gt_job.job
 
 gt --guc-max-retries 0 --gt-max-retries 0 -s gsiftp://gridftp.omicron.jupiter:2811/mnt/scratch/johndoe/32x32MB/* -d gsiftp://gridftp.omicron.neptune:2811/mnt/scratch/johndoe/32x32MB/
 ```
-* A gtransfer job using a nonexistent option `gt_job__wrong_usage.job`
+* A gtransfer job using a nonexistent option (`-t`) `gt_job__wrong_usage.job`
 ```
 johndoe@nfs-client2:~/tmp/gsat_tests$ cat gt_job__wrong_usage.job 
 #!/bin/bash
@@ -39,10 +39,15 @@ johndoe@nfs-client2:~/tmp/gsat_tests$ cat gt_job__wrong_usage.job
 gt -s gsiftp://gridftp.omicron.jupiter:2811/mnt/scratch/johndoe/32x32MB/* -t gsiftp://gridftp.omicron.neptune:2811/mnt/scratch/johndoe/32x32MB/
 ```
 
+Let's start with all old gsatellite jobs removed:
 ```
 johndoe@nfs-client2:~/tmp/gsat_tests$ gqstat
    job.state	      job.id	job.execHost	    job.name
 ------------	------------	------------	------------
+```
+
+Then submit the following jobs:
+```
 johndoe@nfs-client2:~/tmp/gsat_tests$ gqsub succeed.job 
 00064
 johndoe@nfs-client2:~/tmp/gsat_tests$ gqsub succeed.job 
@@ -57,6 +62,10 @@ johndoe@nfs-client2:~/tmp/gsat_tests$ gqsub succeed.job
 00069
 johndoe@nfs-client2:~/tmp/gsat_tests$ gqsub succeed.job 
 00070
+```
+
+The first job's already `finished` and the second is in `running` state:
+```
 johndoe@nfs-client2:~/tmp/gsat_tests$ gqstat
    job.state	      job.id	job.execHost	    job.name
 ------------	------------	------------	------------
@@ -67,16 +76,33 @@ queued      	00067       	            	succeed.job
 queued      	00068       	            	succeed.job 
 queued      	00069       	            	succeed.job 
 queued      	00070       	            	succeed.job 
+```
+
+Let's wait until the gtransfer job is started:
+```
 johndoe@nfs-client2:~/tmp/gsat_tests$ gqstat
    job.state	      job.id	job.execHost	    job.name
 ------------	------------	------------	------------
 finished    	00064       	nfs-client1.asc	succeed.job 
 finished    	00065       	nfs-client1.asc	succeed.job 
-running     	00066       	            	gt_job.job  
+running     	00066       	nfs-client1.asc	gt_job.job  
 queued      	00067       	            	succeed.job 
 queued      	00068       	            	succeed.job 
 queued      	00069       	            	succeed.job 
 queued      	00070       	            	succeed.job 
+```
+
+Now to simulate a failed transfer, the easiest way is to simply kill the `globus-url-copy` (guc) process started by `tgftp` on gtransfer's command. Let's log into `nfs-client1.asc` - where the gtransfer job is actually running -
+and kill guc:
+
+```
+johndoe@nfs-client2:~/tmp/gsat_tests$ ssh johndoe@nfs-client1
+johndoe@nfs-client1:~/$ cd  ~/.gsatellite/gschedule/jobs
+johndoe@nfs-client1:~/.gsatellite/gschedule/jobs$ killall globus-url-copy
+```
+
+Back on `nfs-client2.asc` `gqstat` gives the following output:
+```
 johndoe@nfs-client2:~/tmp/gsat_tests$ gqstat
    job.state	      job.id	job.execHost	    job.name
 ------------	------------	------------	------------
@@ -87,6 +113,11 @@ running     	00067       	nfs-client1.asc	succeed.job
 queued      	00068       	            	succeed.job 
 queued      	00069       	            	succeed.job 
 queued      	00070       	            	succeed.job 
+```
+
+What has happened? Actually `gsatlc` has detected (by evaluating the exit value), that the gtransfer job failed temporarily (i.e. it can be restarted). The procedure for a job restart due to a temporary error, is to block the failed job from execution (i.e. put a hold on the job), start the next job and then unblock the failed job from execution (i.e. release a hold on the job). Hence the gtransfer job (with job id `00066`) is in state `queued` and the following job is in state `running` currently.
+
+```
 johndoe@nfs-client2:~/tmp/gsat_tests$ gqstat
    job.state	      job.id	job.execHost	    job.name
 ------------	------------	------------	------------
