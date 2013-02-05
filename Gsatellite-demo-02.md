@@ -1,3 +1,44 @@
+This is sort of transcript for a [Shelr](http://shelr.tv/) video showing automatic restart of failed jobs by gsatellite. The video will be available soon. Please read [Gsatellite explained](https://github.com/fr4nk5ch31n3r/gsatellite/wiki/Gsatellite-explained) for reference.
+
+## GSATELLITE DEMO ##
+This demo makes use of five hosts in total. There is one NFS server available:
+* `nfs-server.asc`
+
+There are two NFS client systems available:
+* `nfs-client1.asc`
+* `nfs-client2.asc`
+
+There are two GridFTP servers available:
+* `gridftp.omicron.jupiter`
+* `gridftp.omicron.neptune`
+
+***
+
+We start by logging into one of the two NFS client systems. As gsatellite can do [_inter-node IPC_](https://github.com/fr4nk5ch31n3r/gsatellite/wiki/Inter-node-IPC-with-bash) it makes no difference to which system a user connects. But for this demo we assume the _gsatellite launch control_ (`gsatlc`) is running on `nfs-client1.asc` and the user logs into `nfs-client2.asc`.
+
+```
+$ ssh johndoe@nfs-client2
+```
+
+For this demo I use three basic jobs:
+* The already known (see demo01) `succeed.job`
+* A gtransfer job `gt_job.job`
+```
+johndoe@nfs-client2:~/tmp/gsat_tests$ cat gt_job.job
+#!/bin/bash
+#GSAT -T gtransfer
+
+gt --guc-max-retries 0 --gt-max-retries 0 -s gsiftp://gridftp.omicron.jupiter:2811/mnt/scratch/johndoe/32x32MB/* -d gsiftp://gridftp.omicron.neptune:2811/mnt/scratch/johndoe/32x32MB/
+```
+* A gtransfer job using a nonexistent option `gt_job__wrong_usage.job`
+```
+johndoe@nfs-client2:~/tmp/gsat_tests$ cat gt_job__wrong_usage.job 
+#!/bin/bash
+#GSAT -T gtransfer
+
+gt -s gsiftp://gridftp.omicron.jupiter:2811/mnt/scratch/johndoe/32x32MB/* -t gsiftp://gridftp.omicron.neptune:2811/mnt/scratch/johndoe/32x32MB/
+```
+
 ```
 johndoe@nfs-client2:~/tmp/gsat_tests$ gqstat
    job.state	      job.id	job.execHost	    job.name
