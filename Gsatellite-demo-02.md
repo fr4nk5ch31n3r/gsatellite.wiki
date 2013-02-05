@@ -28,7 +28,7 @@ johndoe@nfs-client2:~/tmp/gsat_tests$ cat gt_job.job
 #!/bin/bash
 #GSAT -T gtransfer
 
-gt --guc-max-retries 0 --gt-max-retries 0 -s gsiftp://gridftp.omicron.jupiter:2811/mnt/scratch/johndoe/32x32MB/* -d gsiftp://gridftp.omicron.neptune:2811/mnt/scratch/johndoe/32x32MB/
+gt --guc-max-retries 1 --gt-max-retries 0 -s gsiftp://gridftp.omicron.jupiter:2811/mnt/scratch/johndoe/32x32MB/* -d gsiftp://gridftp.omicron.neptune:2811/mnt/scratch/johndoe/32x32MB/
 ```
 * A gtransfer job using a nonexistent option (`-t`) `gt_job__wrong_usage.job`
 ```
@@ -92,16 +92,9 @@ queued      	00069       	            	succeed.job
 queued      	00070       	            	succeed.job 
 ```
 
-Now to simulate a failed transfer, the easiest way is to simply kill the `globus-url-copy` (guc) process started by `tgftp` on gtransfer's command. Let's log into `nfs-client1.asc` - where the gtransfer job is actually running -
-and kill guc:
+Now to simulate a failed transfer, the easiest way is to simply _kill_ the `globus-gridftp-server` (ggs) processes on the GridFTP servers (either source or destination) two times. I'll do this in a separate console session not shown in this video.
 
-```
-johndoe@nfs-client2:~/tmp/gsat_tests$ ssh johndoe@nfs-client1
-johndoe@nfs-client1:~/$ cd  ~/.gsatellite/gschedule/jobs
-johndoe@nfs-client1:~/.gsatellite/gschedule/jobs$ killall globus-url-copy
-```
-
-Back on `nfs-client2.asc` `gqstat` gives the following output:
+Back on `nfs-client2.asc` `gqstat` gives the following output after the transfer was interrupted:
 ```
 johndoe@nfs-client2:~/tmp/gsat_tests$ gqstat
    job.state	      job.id	job.execHost	    job.name
@@ -115,8 +108,9 @@ queued      	00069       	            	succeed.job
 queued      	00070       	            	succeed.job 
 ```
 
-What has happened? Actually `gsatlc` has detected (by evaluating the exit value), that the gtransfer job failed temporarily (i.e. it can be restarted). The procedure for a job restart due to a temporary error, is to block the failed job from execution (i.e. put a hold on the job), start the next job and then unblock the failed job from execution (i.e. release a hold on the job). Hence the gtransfer job (with job id `00066`) is in state `queued` and the following job is in state `running` currently.
+What has happened? Actually `gsatlc` has detected (by evaluating the exit value of the gtransfer job), that the job failed temporarily (i.e. it can be restarted). The procedure for a job restart due to a temporary error, is to block the failed job from execution (i.e. put a hold on the job), start the next job and then unblock the failed job from execution (i.e. release a hold on the job). Hence the gtransfer job is in state `queued` and the following job is in state `running` currently.
 
+After the following job has terminated, the gtransfer job is restarted:
 ```
 johndoe@nfs-client2:~/tmp/gsat_tests$ gqstat
    job.state	      job.id	job.execHost	    job.name
@@ -128,6 +122,11 @@ finished    	00067       	nfs-client1.asc	succeed.job
 queued      	00068       	            	succeed.job 
 queued      	00069       	            	succeed.job 
 queued      	00070       	            	succeed.job 
+```
+
+Currently gsatellite retries restartable jobs for a maximum of 3 times. So let's tamper with the transfer three
+additional times. _Kill_ the ggs processes and watch:
+```
 johndoe@nfs-client2:~/tmp/gsat_tests$ gqstat
    job.state	      job.id	job.execHost	    job.name
 ------------	------------	------------	------------
@@ -138,6 +137,10 @@ finished    	00067       	nfs-client1.asc	succeed.job
 running     	00068       	            	succeed.job 
 queued      	00069       	            	succeed.job 
 queued      	00070       	            	succeed.job 
+```
+
+Wait for the gtransfer job to be restarted:
+```
 johndoe@nfs-client2:~/tmp/gsat_tests$ gqstat
    job.state	      job.id	job.execHost	    job.name
 ------------	------------	------------	------------
@@ -148,6 +151,10 @@ finished    	00067       	nfs-client1.asc	succeed.job
 finished    	00068       	            	succeed.job 
 queued      	00069       	            	succeed.job 
 queued      	00070       	            	succeed.job 
+```
+
+Kill the ggs processes another time. Resulting in:
+```
 johndoe@nfs-client2:~/tmp/gsat_tests$ gqstat
    job.state	      job.id	job.execHost	    job.name
 ------------	------------	------------	------------
@@ -158,6 +165,10 @@ finished    	00067       	nfs-client1.asc	succeed.job
 finished    	00068       	            	succeed.job 
 running     	00069       	            	succeed.job 
 queued      	00070       	            	succeed.job 
+```
+
+Again wait for the gtransfer job to be restarted:
+```
 johndoe@nfs-client2:~/tmp/gsat_tests$ gqstat
    job.state	      job.id	job.execHost	    job.name
 ------------	------------	------------	------------
@@ -168,6 +179,10 @@ finished    	00067       	nfs-client1.asc	succeed.job
 finished    	00068       	nfs-client1.asc	succeed.job 
 finished    	00069       	nfs-client1.asc	succeed.job 
 queued      	00070       	            	succeed.job 
+```
+
+Kill the ggs processes one last time. As gsatellite already restarted the gtransfer job three times, it is in `failed` state now:
+```
 johndoe@nfs-client2:~/tmp/gsat_tests$ gqstat
    job.state	      job.id	job.execHost	    job.name
 ------------	------------	------------	------------
@@ -178,30 +193,4 @@ finished    	00067       	nfs-client1.asc	succeed.job
 finished    	00068       	nfs-client1.asc	succeed.job 
 finished    	00069       	nfs-client1.asc	succeed.job 
 running     	00070       	            	succeed.job 
-johndoe@nfs-client2:~/tmp/gsat_tests$ gqstat
-   job.state	      job.id	job.execHost	    job.name
-------------	------------	------------	------------
-finished    	00064       	nfs-client1.asc	succeed.job 
-finished    	00065       	nfs-client1.asc	succeed.job 
-failed      	00066       	nfs-client1.asc	gt_job.job  
-finished    	00067       	nfs-client1.asc	succeed.job 
-finished    	00068       	nfs-client1.asc	succeed.job 
-finished    	00069       	nfs-client1.asc	succeed.job 
-finished    	00070       	nfs-client1.asc	succeed.job
-```
-
-
-```
-johndoe@nfs-client1:~/.gsatellite/gschedule/jobs$ killall globus-url-copy
-johndoe@nfs-client1:~/.gsatellite/gschedule/jobs$ cat 00066.d/job.restarts 
-1
-johndoe@nfs-client1:~/.gsatellite/gschedule/jobs$ killall globus-url-copy
-johndoe@nfs-client1:~/.gsatellite/gschedule/jobs$ cat 00066.d/job.restarts 
-2
-johndoe@nfs-client1:~/.gsatellite/gschedule/jobs$ killall globus-url-copy
-johndoe@nfs-client1:~/.gsatellite/gschedule/jobs$ cat 00066.d/job.restarts 
-3
-johndoe@nfs-client1:~/.gsatellite/gschedule/jobs$ killall globus-url-copy
-johndoe@nfs-client1:~/.gsatellite/gschedule/jobs$ cat 00066.d/job.restarts 
-3
 ```
