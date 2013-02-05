@@ -127,96 +127,124 @@ What has happened? Actually `gsatlc` has detected (by evaluating the exit value 
 
 After the following job has terminated, the gtransfer job is restarted:
 ```
-johndoe@nfs-client2:~/tmp/gsat_tests$ gqstat
-   job.state	      job.id	job.execHost	    job.name
-------------	------------	------------	------------
-finished    	00064       	nfs-client1.asc	succeed.job 
-finished    	00065       	nfs-client1.asc	succeed.job 
-running     	00066       	nfs-client1.asc	gt_job.job  
-finished    	00067       	nfs-client1.asc	succeed.job 
-queued      	00068       	            	succeed.job 
-queued      	00069       	            	succeed.job 
-queued      	00070       	            	succeed.job 
+johndoe@nfs-client2:~$ gqstat                                                        
+   job.state          job.id    job.execHost        job.name                         
+------------    ------------    ------------    ------------                         
+finished        00089           nfs-client1.asc succeed.job                          
+finished        00090           nfs-client1.asc succeed.job                          
+finished        00091           nfs-client1.asc succeed.job                          
+finished        00092           nfs-client1.asc succeed.job                          
+running         00093           nfs-client1.asc gt_job.job                           
+finished        00094           nfs-client1.asc succeed.job                          
+queued          00095                           succeed.job                          
+queued          00096                           succeed.job                          
+queued          00097                           succeed.job                          
+queued          00098                           gt_job__wrong_usage.job
 ```
 
 Currently gsatellite retries restartable jobs for a maximum of 3 times. So let's tamper with the transfer three
 additional times. _Kill_ the ggs processes and watch:
 ```
-johndoe@nfs-client2:~/tmp/gsat_tests$ gqstat
-   job.state	      job.id	job.execHost	    job.name
-------------	------------	------------	------------
-finished    	00064       	nfs-client1.asc	succeed.job 
-finished    	00065       	nfs-client1.asc	succeed.job 
-queued      	00066       	nfs-client1.asc	gt_job.job  
-finished    	00067       	nfs-client1.asc	succeed.job 
-running     	00068       	            	succeed.job 
-queued      	00069       	            	succeed.job 
-queued      	00070       	            	succeed.job 
+johndoe@nfs-client2:~$ gqstat                                                        
+   job.state          job.id    job.execHost        job.name                         
+------------    ------------    ------------    ------------                         
+finished        00089           nfs-client1.asc succeed.job                          
+finished        00090           nfs-client1.asc succeed.job                          
+finished        00091           nfs-client1.asc succeed.job                          
+finished        00092           nfs-client1.asc succeed.job                          
+queued          00093           nfs-client1.asc gt_job.job                           
+finished        00094           nfs-client1.asc succeed.job                          
+running         00095                           succeed.job                          
+queued          00096                           succeed.job                          
+queued          00097                           succeed.job                          
+queued          00098                           gt_job__wrong_usage.job
 ```
 
 Wait for the gtransfer job to be restarted:
 ```
-johndoe@nfs-client2:~/tmp/gsat_tests$ gqstat
-   job.state	      job.id	job.execHost	    job.name
-------------	------------	------------	------------
-finished    	00064       	nfs-client1.asc	succeed.job 
-finished    	00065       	nfs-client1.asc	succeed.job 
-running     	00066       	nfs-client1.asc	gt_job.job  
-finished    	00067       	nfs-client1.asc	succeed.job 
-finished    	00068       	            	succeed.job 
-queued      	00069       	            	succeed.job 
-queued      	00070       	            	succeed.job 
+johndoe@nfs-client2:~$ gqstat                                                        
+   job.state          job.id    job.execHost        job.name                         
+------------    ------------    ------------    ------------                         
+finished        00089           nfs-client1.asc succeed.job                          
+finished        00090           nfs-client1.asc succeed.job                          
+finished        00091           nfs-client1.asc succeed.job                          
+finished        00092           nfs-client1.asc succeed.job                          
+running         00093           nfs-client1.asc gt_job.job                           
+finished        00094           nfs-client1.asc succeed.job                          
+finished        00095                           succeed.job                          
+queued          00096                           succeed.job                          
+queued          00097                           succeed.job                          
+queued          00098                           gt_job__wrong_usage.job
 ```
 
 Kill the ggs processes another time. Resulting in:
 ```
-johndoe@nfs-client2:~/tmp/gsat_tests$ gqstat
-   job.state	      job.id	job.execHost	    job.name
-------------	------------	------------	------------
-finished    	00064       	nfs-client1.asc	succeed.job 
-finished    	00065       	nfs-client1.asc	succeed.job 
-queued      	00066       	nfs-client1.asc	gt_job.job  
-finished    	00067       	nfs-client1.asc	succeed.job 
-finished    	00068       	            	succeed.job 
-running     	00069       	            	succeed.job 
-queued      	00070       	            	succeed.job 
+johndoe@nfs-client2:~$ gqstat                                                        
+   job.state          job.id    job.execHost        job.name                         
+------------    ------------    ------------    ------------                         
+finished        00089           nfs-client1.asc succeed.job                          
+finished        00090           nfs-client1.asc succeed.job                          
+finished        00091           nfs-client1.asc succeed.job                          
+finished        00092           nfs-client1.asc succeed.job                          
+queued          00093           nfs-client1.asc gt_job.job                           
+finished        00094           nfs-client1.asc succeed.job                          
+finished        00095           nfs-client1.asc succeed.job                          
+running         00096                           succeed.job                          
+queued          00097                           succeed.job                          
+queued          00098                           gt_job__wrong_usage.job
 ```
 
 Again wait for the gtransfer job to be restarted:
 ```
-johndoe@nfs-client2:~/tmp/gsat_tests$ gqstat
-   job.state	      job.id	job.execHost	    job.name
-------------	------------	------------	------------
-finished    	00064       	nfs-client1.asc	succeed.job 
-finished    	00065       	nfs-client1.asc	succeed.job 
-running     	00066       	nfs-client1.asc	gt_job.job  
-finished    	00067       	nfs-client1.asc	succeed.job 
-finished    	00068       	nfs-client1.asc	succeed.job 
-finished    	00069       	nfs-client1.asc	succeed.job 
-queued      	00070       	            	succeed.job 
+johndoe@nfs-client2:~$ gqstat                                                        
+   job.state          job.id    job.execHost        job.name                         
+------------    ------------    ------------    ------------                         
+finished        00089           nfs-client1.asc succeed.job                          
+finished        00090           nfs-client1.asc succeed.job                          
+finished        00091           nfs-client1.asc succeed.job                          
+finished        00092           nfs-client1.asc succeed.job                          
+running         00093           nfs-client1.asc gt_job.job                           
+finished        00094           nfs-client1.asc succeed.job                          
+finished        00095           nfs-client1.asc succeed.job                          
+finished        00096                           succeed.job                          
+queued          00097                           succeed.job                          
+queued          00098                           gt_job__wrong_usage.job
 ```
 
 Kill the ggs processes one last time. As gsatellite already restarted the gtransfer job three times, it is in `failed` state now:
 ```
-johndoe@nfs-client2:~/tmp/gsat_tests$ gqstat
-   job.state	      job.id	job.execHost	    job.name
-------------	------------	------------	------------
-finished    	00064       	nfs-client1.asc	succeed.job 
-finished    	00065       	nfs-client1.asc	succeed.job 
-failed      	00066       	nfs-client1.asc	gt_job.job  
-finished    	00067       	nfs-client1.asc	succeed.job 
-finished    	00068       	nfs-client1.asc	succeed.job 
-finished    	00069       	nfs-client1.asc	succeed.job 
-running     	00070       	            	succeed.job 
+johndoe@nfs-client2:~$ gqstat                                                        
+   job.state          job.id    job.execHost        job.name                         
+------------    ------------    ------------    ------------                         
+finished        00089           nfs-client1.asc succeed.job                          
+finished        00090           nfs-client1.asc succeed.job                          
+finished        00091           nfs-client1.asc succeed.job                          
+finished        00092           nfs-client1.asc succeed.job                          
+failed          00093           nfs-client1.asc gt_job.job                           
+finished        00094           nfs-client1.asc succeed.job                          
+finished        00095           nfs-client1.asc succeed.job                          
+finished        00096           nfs-client1.asc succeed.job                          
+running         00097           nfs-client1.asc succeed.job                          
+queued          00098                           gt_job__wrong_usage.job
 ```
 
 A gtransfer job is automatically restarted by gsatellite only if the job is considered restartable (i.e. a temporary error assumed) but not if the job exits because of e.g. wrong usage. Because of this, the second
 gtransfer job just fails and is not restarted automatically by gsatellite:
 
 ```
-gqstat
+johndoe@nfs-client2:~$ gqstat                                                        
+   job.state          job.id    job.execHost        job.name                         
+------------    ------------    ------------    ------------                         
+finished        00089           nfs-client1.asc succeed.job                          
+finished        00090           nfs-client1.asc succeed.job                          
+finished        00091           nfs-client1.asc succeed.job                          
+finished        00092           nfs-client1.asc succeed.job                          
+failed          00093           nfs-client1.asc gt_job.job                           
+finished        00094           nfs-client1.asc succeed.job                          
+finished        00095           nfs-client1.asc succeed.job                          
+finished        00096           nfs-client1.asc succeed.job                          
+finished        00097           nfs-client1.asc succeed.job                          
+failed          00098           nfs-client1.asc gt_job__wrong_usage.job
 ```
-
-
 
 ## END OF DEMO ##
