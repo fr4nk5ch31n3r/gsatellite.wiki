@@ -11,6 +11,8 @@ using `tail -f` on the special job files `job.stdout` and `job.stderr`. Another 
 watch 'tail job.stdout job.stderr'
 ```
 
+For Torque there exists a perl tool named qpeek, which allows to follow job execution. More details can be found e.g. [here](https://github.com/abarbu/torque/blob/master/contrib/qpeek).
+
 ### email interface ###
 
 Allow job submission and manipulation with emails. The used emails have to meet at least the following requirement:
