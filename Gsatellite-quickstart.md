@@ -3,6 +3,8 @@
 ```
 user@host:~$ mkdir -p tmp && cd tmp && wget -c https://github.com/fr4nk5ch31n3r/gsatellite/archive/master.tar.gz
 
+user@host:~/tmp$ tar -xzf master.tar.gz
+
 user@host:~/tmp$ cd gsatellite-master && ./install.sh
 ```
 
@@ -17,7 +19,7 @@ user@host:~/tmp/gsatellite-master$ gsatlcd --start
 ```
 user@host:~/tmp/gsatellite-master$ cd
 
-user@host:~$ cat > gsat.job <<EOF
+user@host:~$ #cat > gsat.job <<EOF
 > #!/bin/bash
 > sleep 20
 > /bin/true
