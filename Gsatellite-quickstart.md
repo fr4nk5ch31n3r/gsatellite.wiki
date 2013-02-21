@@ -19,7 +19,7 @@ user@host:~/tmp/gsatellite-master$ gsatlcd --start
 ```
 user@host:~/tmp/gsatellite-master$ cd
 
-user@host:~$ #cat > gsat.job <<EOF
+user@host:~$ cat > gsat.job <<EOF
 > #!/bin/bash
 > sleep 20
 > /bin/true
