@@ -8,7 +8,7 @@ This is actually easier than you might assume. Given the fact that the `gsissh` 
 
 ## Create remote repository ##
 
-Create your remote repository with your method of choice (e.g. clone from GitHub, untar tarball of your local repository, etc.) and copy the path to your repository, e.g.:
+Create your remote repository with your method of choice (e.g. clone from GitHub, untar tarball of your local repository, etc.) and remember the path to your repository, e.g.:
 
 `home/user/git-projects/gsatellite`
 
