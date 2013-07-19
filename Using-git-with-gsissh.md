@@ -18,7 +18,7 @@ Depending on your remote server's address, the full remote string is something l
 
 `ssh://user@host.domain.tld:2222/~/git-projects/gsatellite`
 
-You can now add this string as remote address or use `git clone` and the string to clone this dir locally (which will include the remote address automatically for the local repo). To avoid a permanent change for the `ssh` command (e.g. by creating a link to the `gsissh` binary named `ssh` in `$HOME/bin`) you can use the `GIT_SSH` environment variable:
+You can now add this string as remote address or use `git clone` and the string to clone this dir locally (which will include the remote address automatically for the local repo). To avoid a permanent change for the `ssh` command (e.g. by creating a link to the `gsissh` binary named `ssh` in `$HOME/bin`) you can use the `GIT_SSH` environment variable instead:
 
 ```shell
 $ GIT_SSH=/usr/bin/gsissh git clone ssh://user@host.domain.tld:2222/~/git-projects/gsatellite
