@@ -41,8 +41,8 @@ user@host:~$ gqsub gsat.job
 
 ```
 user@host:~$ gqstat
-   job.state	      job.id	job.execHost	    job.name
-------------	------------	------------	------------
-running    	00000       	host    	gsat.job
-queued    	00001       	    	    	gsat.job
+   job.state          job.id    job.execHost        job.name
+------------    ------------    ------------    ------------
+running         00000           host            gsat.job
+queued          00001               	        gsat.job
 ```
