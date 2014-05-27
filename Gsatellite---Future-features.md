@@ -2,6 +2,28 @@
 
 ## Not implemented yet ##
 
+### allow to trigger user defined events from within jobs ###
+
+In addition to user defined services on specific events (`JOB_START`, `JOB_TERMINATION`) user could be able to provide user defined scripts for user defined events. From within jobs these events could be triggered by a call to a specific tool or function.
+
+Example:
+
+```
+#!/bin/bash
+
+doSomething --with data1
+
+trigger userDefinedEvent1
+
+doSomething --with data2
+
+trigger userDefinedEvent2
+
+[...]
+```
+
+When triggering a user defined event, either `gsatlc` or `sputnik` execute the corresponding user services.
+
 ### follow job execution ###
 
 Allow a user to follow job execution, i.e. watch `stdout` and `stderr` in real-time. This could be done by
