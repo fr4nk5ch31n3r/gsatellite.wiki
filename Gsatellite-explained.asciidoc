@@ -175,7 +175,7 @@ running on different hosts (distributed setup).
 [options="header"]
 |================================================
 |local|direction|remote/local|direction|remote/local
-|send (gsatctk to gsatlc)|=>|||
+|send (gsatctl to gsatlc)|=>|||
 |[||||
 |send (gsatctl to sigfwd)|=>|receive (sigfwd)||
 |receive (gsatctl)|<=|send (sigfwd to gsatctl)||
