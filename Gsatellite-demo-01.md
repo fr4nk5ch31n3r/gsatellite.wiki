@@ -1,4 +1,4 @@
-This is sort of transcript for a [Shelr](http://shelr.tv/) video showing basic usage of gsatellite. The video is available [here](http://shelr.tv/records/50a8d9969660807dc7000184). Please read [Gsatellite explained](https://github.com/fr4nk5ch31n3r/gsatellite/wiki/Gsatellite-explained) for reference.
+This is sort of transcript for a [Shelr](http://shelr.tv/) video showing basic usage of gsatellite. The video was available [here](http://shelr.tv/records/50a8d9969660807dc7000184) but the shelr service is no longer available. Please read [Gsatellite explained](https://github.com/fr4nk5ch31n3r/gsatellite/wiki/Gsatellite-explained) for reference.
 
 ## GSATELLITE DEMO ##
 This demo makes use of three hosts in total. There is one NFS server available:
