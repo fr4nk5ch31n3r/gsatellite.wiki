@@ -1,4 +1,4 @@
-This is sort of transcript for a [Shelr](http://shelr.tv/) video/cast showing automatic restart of failed jobs by gsatellite. The video/cast is available [here](http://shelr.tv/records/511163b496608005490000c8). Please read [Gsatellite explained](https://github.com/fr4nk5ch31n3r/gsatellite/wiki/Gsatellite-explained) for reference.
+This is sort of transcript for a [Shelr](http://shelr.tv/) video/cast showing automatic restart of failed jobs by gsatellite. The video/cast was available [here](http://shelr.tv/records/511163b496608005490000c8) but the shelr service is no longer available. Please read [Gsatellite explained](https://github.com/fr4nk5ch31n3r/gsatellite/wiki/Gsatellite-explained) for reference.
 
 ## GSATELLITE DEMO ##
 This demo makes use of five hosts in total. There is one NFS server available:
